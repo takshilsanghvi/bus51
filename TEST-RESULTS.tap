@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: 01 Login issues an HttpOnly session; trip APIs reject anonymous callers
+ok 1 - 01 Login issues an HttpOnly session; trip APIs reject anonymous callers
+  ---
+  duration_ms: 118.039454
+  type: 'test'
+  ...
+# Subtest: 02 Incorrect access codes are rate limited and recover after cooldown
+ok 2 - 02 Incorrect access codes are rate limited and recover after cooldown
+  ---
+  duration_ms: 48.289273
+  type: 'test'
+  ...
+# Subtest: 03 Cross-origin trip mutation is denied
+ok 3 - 03 Cross-origin trip mutation is denied
+  ---
+  duration_ms: 16.77747
+  type: 'test'
+  ...
+# Subtest: 04 Malformed JSON returns a controlled error and the server stays healthy
+ok 4 - 04 Malformed JSON returns a controlled error and the server stays healthy
+  ---
+  duration_ms: 13.517046
+  type: 'test'
+  ...
+# Subtest: 05 Oversized request payload is rejected
+ok 5 - 05 Oversized request payload is rejected
+  ---
+  duration_ms: 10.372504
+  type: 'test'
+  ...
+# Subtest: 06 Unknown stop cannot produce fabricated arrivals
+ok 6 - 06 Unknown stop cannot produce fabricated arrivals
+  ---
+  duration_ms: 10.599391
+  type: 'test'
+  ...
+# Subtest: 07 Expired session cannot keep writing locations
+ok 7 - 07 Expired session cannot keep writing locations
+  ---
+  duration_ms: 19.308249
+  type: 'test'
+  ...
+# Subtest: 08 Leading-zero bus identifiers survive start/state serialization
+ok 8 - 08 Leading-zero bus identifiers survive start/state serialization
+  ---
+  duration_ms: 27.451107
+  type: 'test'
+  ...
+# Subtest: 09 Invalid bus number and invalid direction are rejected
+ok 9 - 09 Invalid bus number and invalid direction are rejected
+  ---
+  duration_ms: 1.092666
+  type: 'test'
+  ...
+# Subtest: 10 Simultaneous claims for the same bus produce exactly one active trip
+ok 10 - 10 Simultaneous claims for the same bus produce exactly one active trip
+  ---
+  duration_ms: 26.309925
+  type: 'test'
+  ...
+# Subtest: 11 Retrying a start after a lost response returns the same trip
+ok 11 - 11 Retrying a start after a lost response returns the same trip
+  ---
+  duration_ms: 1.144029
+  type: 'test'
+  ...
+# Subtest: 12 Two drivers retain independent buses and directions
+ok 12 - 12 Two drivers retain independent buses and directions
+  ---
+  duration_ms: 1.094531
+  type: 'test'
+  ...
+# Subtest: 13 A driver cannot end another driver’s trip
+ok 13 - 13 A driver cannot end another driver’s trip
+  ---
+  duration_ms: 0.395181
+  type: 'test'
+  ...
+# Subtest: 14 Retrying End is safe and does not resurrect a bus
+ok 14 - 14 Retrying End is safe and does not resurrect a bus
+  ---
+  duration_ms: 0.104616
+  type: 'test'
+  ...
+# Subtest: 15 Delayed updates from an ended trip cannot overwrite a new trip
+ok 15 - 15 Delayed updates from an ended trip cannot overwrite a new trip
+  ---
+  duration_ms: 0.491211
+  type: 'test'
+  ...
+# Subtest: 16 Valid real GPS on route produces an approximate ETA ahead
+ok 16 - 16 Valid real GPS on route produces an approximate ETA ahead
+  ---
+  duration_ms: 0.72719
+  type: 'test'
+  ...
+# Subtest: 17 Out-of-order GPS update does not move the bus backward
+ok 17 - 17 Out-of-order GPS update does not move the bus backward
+  ---
+  duration_ms: 0.780034
+  type: 'test'
+  ...
+# Subtest: 18 Duplicate GPS timestamp cannot refresh stale data
+ok 18 - 18 Duplicate GPS timestamp cannot refresh stale data
+  ---
+  duration_ms: 0.814429
+  type: 'test'
+  ...
+# Subtest: 19 Buffered GPS older than 60 seconds is rejected
+ok 19 - 19 Buffered GPS older than 60 seconds is rejected
+  ---
+  duration_ms: 1.236442
+  type: 'test'
+  ...
+# Subtest: 20 Future phone-clock readings are rejected
+ok 20 - 20 Future phone-clock readings are rejected
+  ---
+  duration_ms: 0.142364
+  type: 'test'
+  ...
+# Subtest: 21 Poor-accuracy fix does not replace a usable location
+ok 21 - 21 Poor-accuracy fix does not replace a usable location
+  ---
+  duration_ms: 0.614201
+  type: 'test'
+  ...
+# Subtest: 22 Invalid or nonnumeric coordinates are rejected
+ok 22 - 22 Invalid or nonnumeric coordinates are rejected
+  ---
+  duration_ms: 0.206072
+  type: 'test'
+  ...
+# Subtest: 23 Impossible rapid GPS jump is rejected without corrupting state
+ok 23 - 23 Impossible rapid GPS jump is rejected without corrupting state
+  ---
+  duration_ms: 0.790063
+  type: 'test'
+  ...
+# Subtest: 24 Driver outage hides ETA; reconnection recovers the same trip
+ok 24 - 24 Driver outage hides ETA; reconnection recovers the same trip
+  ---
+  duration_ms: 1.537247
+  type: 'test'
+  ...
+# Subtest: 25 Off-route GPS has no ETA even if a stop is nearby in straight-line distance
+ok 25 - 25 Off-route GPS has no ETA even if a stop is nearby in straight-line distance
+  ---
+  duration_ms: 3.026264
+  type: 'test'
+  ...
+# Subtest: 26 Passed stops, terminal stops, and missing directional stops have no ETA
+ok 26 - 26 Passed stops, terminal stops, and missing directional stops have no ETA
+  ---
+  duration_ms: 1.249984
+  type: 'test'
+  ...
+# Subtest: 27 Reverse movement suppresses ETA until forward movement resumes
+ok 27 - 27 Reverse movement suppresses ETA until forward movement resumes
+  ---
+  duration_ms: 3.122892
+  type: 'test'
+  ...
+# Subtest: 28 Tunnel delay applies only to the remaining crossing; demo never mutates real trips
+ok 28 - 28 Tunnel delay applies only to the remaining crossing; demo never mutates real trips
+  ---
+  duration_ms: 1.000196
+  type: 'test'
+  ...
+# Subtest: 29 Client aborts slow requests and accepts the subsequent retry
+ok 29 - 29 Client aborts slow requests and accepts the subsequent retry
+  ---
+  duration_ms: 11.438485
+  type: 'test'
+  ...
+# Subtest: 30 Offline or expired board snapshots cannot be treated as fresh arrivals
+ok 30 - 30 Offline or expired board snapshots cannot be treated as fresh arrivals
+  ---
+  duration_ms: 0.393456
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 632.402299
